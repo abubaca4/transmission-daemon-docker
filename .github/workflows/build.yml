@@ -59,6 +59,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bash .github/scripts/check_rebuild.sh
 
+      - name: Checkout target repository
+        if: steps.check.outputs.should_build == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: transmission/transmission
+          ref: ${{ matrix.build.ref }}
+          submodules: recursive
+          path: transmission-src
+
       - name: Set up QEMU
         if: steps.check.outputs.should_build == 'true'
         uses: docker/setup-qemu-action@v4

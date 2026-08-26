@@ -7,7 +7,6 @@ ARG BRANCH
 
 RUN set -ex && \
     apk add --no-cache --upgrade \
-        git \
         python3 \
         build-base \
         cmake \
@@ -17,11 +16,8 @@ RUN set -ex && \
         linux-headers \
         samurai
 
-WORKDIR /usr/src
-RUN git clone https://github.com/transmission/transmission transmission
-
 WORKDIR /usr/src/transmission
-RUN git checkout ${BRANCH} && git submodule update --init --recursive
+COPY transmission-src .
 
 RUN cmake \
         -S . \
