@@ -19,6 +19,7 @@ The configuration relies on environment variables and volume mounts specific to 
 services:
   transmission:
     image: ghcr.io/abubaca4/transmission-daemon-docker:latest-include-beta
+    init: true
     container_name: transmission
     environment:
       - TRANSMISSION_WATCH_DIR=/watch #optional
@@ -44,6 +45,7 @@ services:
 ```bash
 docker run -d \
   --name=transmission \
+  --init \
   -e TRANSMISSION_WATCH_DIR=/watch `#optional` \
   -e TRANSMISSION_DOWNLOAD_DIR=/download `#optional` \
   -e USER= `#optional` \
