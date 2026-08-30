@@ -14,7 +14,8 @@ RUN set -ex && \
         gettext-dev \
         openssl-dev \
         linux-headers \
-        samurai
+        samurai \
+        git
 
 WORKDIR /usr/src/transmission
 COPY transmission-src .
