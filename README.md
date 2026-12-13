@@ -66,6 +66,11 @@ docker run -d \
 
 **Note on Environment Variables**: The startup script natively processes `TRANSMISSION_WATCH_DIR`, `TRANSMISSION_DOWNLOAD_DIR`, `USER`, `PASS`, `WHITELIST`, `PEERPORT`, `HOST_WHITELIST`, and `UMASK` to automatically apply your preferences at runtime. Settings adjustments using `HOST_WHITELIST` and `UMASK` dynamically modify the `settings.json` file using `jq`.
 
+- `USER` and `PASS` must both be set to enable Web UI authentication; if only one of them is set, a warning is printed and authentication is not enabled.
+- `UMASK` is an octal string as stored in `settings.json` (for example `022` or `0022`); values containing digits other than `0`-`7` are rejected with a warning and ignored.
+- `WHITELIST` is a comma-separated list of allowed IP addresses passed to the daemon as `--allowed` (for example `127.0.0.1,172.17.0.1`). Requests from addresses not in the list are rejected with `403`.
+- `PEERPORT` sets the peer port in `settings.json` and disables `peer-port-random-on-start`, so the daemon listens on exactly this port instead of picking a random one from the configured range on each start. Invalid values (non-numeric or outside 1-65535) are ignored with a warning.
+
 ## 🔄 Image Updates & Build Frequency
 This repository leverages GitHub Actions to ensure images remain secure and up to date.
 * **Automated Checks**: An automated workflow checks for updates every hour.
